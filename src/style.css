@@ -1,0 +1,39 @@
+:root { --gold: #d9b475; --cream: #f6ead4; --ink: #120b08; --ease: cubic-bezier(.2,.7,.2,1); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; background: #0b0605; overflow: hidden; overscroll-behavior: none; }
+body { font: 500 16px/1.4 'Manrope Variable', system-ui, sans-serif; color: var(--cream); -webkit-font-smoothing: antialiased; user-select: none; -webkit-user-select: none; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; outline: none; }
+#veil { position: fixed; inset: 0; background: #0b0605; transition: opacity 1.8s ease; display: grid; place-items: center; pointer-events: none; z-index: 5; }
+#veil.clear { opacity: 0; } #veil.cut { transition-duration: .45s; }
+#load { width: 140px; height: 1px; background: linear-gradient(90deg, var(--gold) var(--p, 0%), #ffffff1c var(--p, 0%)); transition: opacity .4s; }
+#brand { position: fixed; left: max(3vw, 24px, env(safe-area-inset-left)); top: max(3.6vh, 22px, env(safe-area-inset-top)); pointer-events: none; transform-origin: 0 0; }
+#brand h1 { font: 460 clamp(2.1rem, 3.7vw, 3.9rem)/1.02 'Bodoni Moda Variable', 'Bodoni 72', Didot, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 20; letter-spacing: -.018em; color: var(--cream); text-shadow: 0 2px 26px #000b, 0 0 2px #0006; }
+#brand p { margin-top: .5rem; font-size: clamp(.95rem, 1.1vw, 1.12rem); color: #ecdcc0; text-shadow: 0 1px 10px #000d, 0 0 3px #0009; transition: opacity 1.2s ease; }
+#brand.quiet p { opacity: 0; }
+#tools { position: fixed; right: max(2.4vw, 16px, env(safe-area-inset-right)); top: max(3.4vh, 18px, env(safe-area-inset-top)); display: flex; gap: 4px; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#tools button { width: 46px; height: 46px; display: grid; place-items: center; background: none; border: 0; border-radius: 50%; transition: background .25s, transform .12s; }
+#tools button:hover, #tools button[aria-expanded=true] { background: #1b100acc; } #tools button:active { transform: scale(.92); }
+svg { width: 25px; height: 25px; fill: none; stroke: var(--cream); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 5px #000c); }
+#b-sound .on { display: none; } #b-sound[aria-pressed=true] .on { display: inline; } #b-sound[aria-pressed=true] .off { display: none; }
+#settings { position: fixed; right: max(2.4vw, 16px); top: calc(max(3.4vh, 18px) + 56px); width: 270px; padding: 20px; display: grid; gap: 14px; background: #160d09eb; border: 1px solid #d9b47540; border-radius: 14px; z-index: 3; }
+#settings[hidden] { display: none; } #settings label { display: grid; grid-template-columns: 74px 1fr; align-items: center; } #settings label.row { grid-template-columns: 1fr auto; }
+input[type=range] { appearance: none; -webkit-appearance: none; height: 28px; width: 100%; background: linear-gradient(#d9b475, #d9b475) center/100% 1px no-repeat; cursor: pointer; } input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 17px; height: 17px; border-radius: 50%; background: var(--cream); border: 4px solid #8a6a38; } input[type=range]::-moz-range-thumb { width: 10px; height: 10px; border-radius: 50%; background: var(--cream); border: 4px solid #8a6a38; }
+input[type=checkbox] { accent-color: var(--gold); width: 20px; height: 20px; }
+.quiet { background: none; border: 0; padding: 8px; font-size: .92rem; color: #d8c4a4; } .quiet:hover { color: var(--cream); }
+#foot { position: fixed; left: 0; right: 0; bottom: max(3.6vh, calc(env(safe-area-inset-bottom) + 16px)); display: grid; justify-items: center; gap: 14px; pointer-events: none; padding: 0 14px; }
+#hint { font-size: clamp(18px, 1.3vw, 21px); font-weight: 560; text-align: center; padding: 7px 20px; border-radius: 99px; background: #120b08a8; transition: opacity .5s, transform .5s var(--ease); text-wrap: balance; }
+#hint.away { opacity: 0; transform: translateY(6px); }
+#dock { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; transition: opacity .6s; } #dock:empty { display: none; } #dock > * { pointer-events: auto; }
+.pill { min-height: 44px; padding: 0 20px; border-radius: 99px; background: #160d09c4; border: 1px solid #d9b47573; color: var(--cream); font-weight: 580; font-size: 15.500px; white-space: nowrap; transition: background .25s, border-color .25s, transform .12s var(--ease), color .25s; }
+.pill:hover { background: #2b1a10e0; border-color: var(--gold); } .pill:active { transform: translateY(1px) scale(.97); } .pill[aria-pressed=true] { background: #e6c88f; color: #23140a; border-color: #f3dcae; } .pill:disabled { opacity: .4; cursor: default; }
+.pill.slide { display: flex; align-items: center; gap: 12px; padding: 0 18px; } .pill.slide input { width: 116px; } .pill.slide:active { transform: none; }
+#card { position: fixed; left: 0; right: 0; bottom: 21vh; text-align: center; pointer-events: none; opacity: 0; transition: opacity .9s ease; padding: 0 20px; }
+#card::before { content: ''; position: absolute; left: 50%; top: 50%; width: min(980px, 130vw); height: 300%; transform: translate(-50%, -50%); background: radial-gradient(closest-side, #0a0503c4, #0a050370 48%, #0a050300); z-index: -1; }
+#card.show { opacity: 1; } #card h2 { font: 460 clamp(2.5rem, 5vw, 5rem)/1.04 'Bodoni Moda Variable', Didot, serif; font-optical-sizing: none; font-variation-settings: 'opsz' 22; letter-spacing: -.015em; text-shadow: 0 3px 34px #000, 0 0 8px #0009; } #card p { margin-top: .7rem; font-size: clamp(1.05rem, 1.5vw, 1.35rem); text-shadow: 0 1px 14px #000, 0 0 4px #000b; }
+#card.small h2 { font-size: clamp(1.8rem, 2.9vw, 2.8rem); }
+#card h2 span { display: inline-block; transform: translateY(.12em); opacity: 0; transition: opacity .7s, transform 1s var(--ease); transition-delay: calc(var(--i) * 34ms); white-space: pre; } #card.show h2 span { opacity: 1; transform: none; }
+body.fall #brand, body.fall #tools, body.fall #foot { transition: transform 3.6s cubic-bezier(.7,0,.9,.4), opacity 3.4s ease-in; opacity: 0; } body.fall #brand { transform: translate(34vw, 40vh) scale(.05, .3) rotate(50deg); } body.fall #tools { transform: translate(-44vw, 44vh) scale(.05, .3) rotate(-60deg); } body.fall #foot { transform: translateY(-34vh) scale(.05, 1.8); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; } #stage:focus-visible { outline-offset: -4px; outline-width: 1px; }
+@media (max-width: 700px) { #hint { font-size: 16.500px; } .pill { padding: 0 15px; font-size: 14.500px; } .pill.slide input { width: 84px; } #brand { top: max(18px, env(safe-area-inset-top)); left: 20px; } #brand h1 { font-size: 2.15rem; max-width: 5em; } #brand p { max-width: 12em; } #tools { top: max(12px, env(safe-area-inset-top)); right: 8px; gap: 0; } #card { bottom: 27vh; } #foot { gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { #card h2 span { transition-duration: .2s; transition-delay: 0s; transform: none; } }

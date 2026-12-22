@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0605" />
+  <meta name="description" content="Every piece of ice holds a different world. Break the ice. Discover the impossible." />
+  <title>Frozen Wonders</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M16 2 27 11 22 28H10L5 11z' fill='%232b1a5c'/><path d='M16 2 16 28M5 11l11 4 11-4' stroke='%23b9a6ff' stroke-width='1.6' fill='none'/></svg>" />
+</head>
+<body>
+  <canvas id="stage" tabindex="0" aria-label="A candlelit inventor's table. Something is frozen in a block of ice. Press Enter to pick up the hammer and strike."></canvas>
+  <div id="veil"><span id="load"></span></div>
+  <header id="brand"><h1>Frozen Wonders</h1><p>Break the ice. Discover the impossible.</p></header>
+  <nav id="tools" aria-label="Tools">
+    <button id="b-sound" type="button" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg></button>
+    <button id="b-journal" type="button" aria-label="Discovery journal"><svg viewBox="0 0 24 24"><path d="M12 6.500C10 5 7 4.500 3.500 4.500v13c3.500 0 6.500.5 8.500 2 2-1.500 5-2 8.500-2v-13C17 4.500 14 5 12 6.500zm0 0v13"/></svg></button>
+    <button id="b-settings" type="button" aria-label="Settings" aria-expanded="false" aria-controls="settings"><svg viewBox="0 0 24 24"><path d="M4 7h9m4 0h3M4 17h3m4 0h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>
+  </nav>
+  <section id="settings" hidden aria-label="Settings">
+    <label>Music<input id="v-music" type="range" min="0" max="1" step="0.05" /></label>
+    <label>Room<input id="v-room" type="range" min="0" max="1" step="0.05" /></label>
+    <label>Effects<input id="v-fx" type="range" min="0" max="1" step="0.05" /></label>
+    <label class="row">Calmer motion<input id="v-calm" type="checkbox" /></label>
+    <button id="b-tidy" type="button" class="pill">Tidy the table</button>
+    <button id="b-forget" type="button" class="quiet">Erase the journal</button>
+  </section>
+  <section id="card" aria-live="polite"><h2></h2><p></p></section>
+  <footer id="foot"><div id="dock"></div><p id="hint" aria-live="polite"></p></footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
